@@ -1,0 +1,227 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          6392 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         6
+  Size of section headers:           64 (bytes)
+  Number of section headers:         26
+  Section header string table index: 25
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .hash             HASH            0000000000000190 000190 000038 04   A  3   0  8
+  [ 2] .gnu.hash         GNU_HASH        00000000000001c8 0001c8 000024 00   A  3   0  8
+  [ 3] .dynsym           DYNSYM          00000000000001f0 0001f0 0000d8 18   A  4   3  8
+  [ 4] .dynstr           STRTAB          00000000000002c8 0002c8 00007d 00   A  0   0  1
+  [ 5] .gnu.version      VERSYM          0000000000000346 000346 000012 02   A  3   0  2
+  [ 6] .gnu.version_r    VERNEED         0000000000000358 000358 000020 00   A  4   1  8
+  [ 7] .rela.dyn         RELA            0000000000000378 000378 0000a8 18   A  3   0  8
+  [ 8] .rela.plt         RELA            0000000000000420 000420 000048 18  AI  3  19  8
+  [ 9] .init             PROGBITS        0000000000000468 000468 00001c 00  AX  0   0  4
+  [10] .plt              PROGBITS        0000000000000490 000490 000050 00  AX  0   0 16
+  [11] .text             PROGBITS        00000000000004e0 0004e0 000104 00  AX  0   0 16
+  [12] .fini             PROGBITS        00000000000005e4 0005e4 000018 00  AX  0   0  4
+  [13] .rodata           PROGBITS        0000000000000600 000600 00001d 00   A  0   0  8
+  [14] .eh_frame_hdr     PROGBITS        0000000000000620 000620 000034 00   A  0   0  4
+  [15] .eh_frame         PROGBITS        0000000000000658 000658 00009c 00   A  0   0  8
+  [16] .init_array       INIT_ARRAY      0000000000001da8 000da8 000008 08  WA  0   0  8
+  [17] .fini_array       FINI_ARRAY      0000000000001db0 000db0 000008 08  WA  0   0  8
+  [18] .dynamic          DYNAMIC         0000000000001db8 000db8 0001f0 10  WA  4   0  8
+  [19] .got              PROGBITS        0000000000001fa8 000fa8 000058 08  WA  0   0  8
+  [20] .data             PROGBITS        0000000000002000 001000 000008 00  WA  0   0  8
+  [21] .bss              NOBITS          0000000000002008 001008 000008 00  WA  0   0  1
+  [22] .comment          PROGBITS        0000000000000000 001008 00002f 01  MS  0   0  1
+  [23] .symtab           SYMTAB          0000000000000000 001038 000648 18     24  61  8
+  [24] .strtab           STRTAB          0000000000000000 001680 0001a2 00      0   0  1
+  [25] .shstrtab         STRTAB          0000000000000000 001822 0000d1 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+There are no section groups in this file.
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0006f4 0x0006f4 R E 0x1000
+  LOAD           0x000da8 0x0000000000001da8 0x0000000000001da8 0x000260 0x000268 RW  0x1000
+  DYNAMIC        0x000db8 0x0000000000001db8 0x0000000000001db8 0x0001f0 0x0001f0 RW  0x8
+  GNU_EH_FRAME   0x000620 0x0000000000000620 0x0000000000000620 0x000034 0x000034 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x000da8 0x0000000000001da8 0x0000000000001da8 0x000258 0x000258 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .hash .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn .rela.plt .init .plt .text .fini .rodata .eh_frame_hdr .eh_frame 
+   01     .init_array .fini_array .dynamic .got .data .bss 
+   02     .dynamic 
+   03     .eh_frame_hdr 
+   04     
+   05     .init_array .fini_array .dynamic .got 
+
+Dynamic section at offset 0xdb8 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x468
+ 0x000000000000000d (FINI)               0x5e4
+ 0x0000000000000019 (INIT_ARRAY)         0x1da8
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x1db0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x0000000000000004 (HASH)               0x190
+ 0x000000006ffffef5 (GNU_HASH)           0x1c8
+ 0x0000000000000005 (STRTAB)             0x2c8
+ 0x0000000000000006 (SYMTAB)             0x1f0
+ 0x000000000000000a (STRSZ)              125 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x1fa8
+ 0x0000000000000002 (PLTRELSZ)           72 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x420
+ 0x0000000000000007 (RELA)               0x378
+ 0x0000000000000008 (RELASZ)             168 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x0000000000000018 (BIND_NOW)           
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x000000006ffffffe (VERNEED)            0x358
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x346
+ 0x000000006ffffff9 (RELACOUNT)          3
+ 0x0000000000000000 (NULL)               0x0
+
+Relocation section '.rela.dyn' at offset 0x378 contains 7 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000001da8  0000000000000403 R_AARCH64_RELATIVE                        5c0
+0000000000001db0  0000000000000403 R_AARCH64_RELATIVE                        570
+0000000000002000  0000000000000403 R_AARCH64_RELATIVE                        2000
+0000000000001fe0  0000000300000401 R_AARCH64_GLOB_DAT     0000000000000000 _ITM_deregisterTMCloneTable + 0
+0000000000001fe8  0000000400000401 R_AARCH64_GLOB_DAT     0000000000000000 __cxa_finalize@GLIBC_2.17 + 0
+0000000000001ff0  0000000500000401 R_AARCH64_GLOB_DAT     0000000000000000 __gmon_start__ + 0
+0000000000001ff8  0000000700000401 R_AARCH64_GLOB_DAT     0000000000000000 _ITM_registerTMCloneTable + 0
+
+Relocation section '.rela.plt' at offset 0x420 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000001fc0  0000000400000402 R_AARCH64_JUMP_SLOT    0000000000000000 __cxa_finalize@GLIBC_2.17 + 0
+0000000000001fc8  0000000500000402 R_AARCH64_JUMP_SLOT    0000000000000000 __gmon_start__ + 0
+0000000000001fd0  0000000600000402 R_AARCH64_JUMP_SLOT    0000000000000000 puts@GLIBC_2.17 + 0
+
+The decoding of unwind sections for machine type AArch64 is not currently supported.
+
+Symbol table '.dynsym' contains 9 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000468     0 SECTION LOCAL  DEFAULT    9 .init
+     2: 0000000000002000     0 SECTION LOCAL  DEFAULT   20 .data
+     3: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+     4: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.17 (2)
+     5: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17 (2)
+     7: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+     8: 00000000000005c4    32 FUNC    GLOBAL DEFAULT   11 print_message
+
+Symbol table '.symtab' contains 67 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000190     0 SECTION LOCAL  DEFAULT    1 .hash
+     2: 00000000000001c8     0 SECTION LOCAL  DEFAULT    2 .gnu.hash
+     3: 00000000000001f0     0 SECTION LOCAL  DEFAULT    3 .dynsym
+     4: 00000000000002c8     0 SECTION LOCAL  DEFAULT    4 .dynstr
+     5: 0000000000000346     0 SECTION LOCAL  DEFAULT    5 .gnu.version
+     6: 0000000000000358     0 SECTION LOCAL  DEFAULT    6 .gnu.version_r
+     7: 0000000000000378     0 SECTION LOCAL  DEFAULT    7 .rela.dyn
+     8: 0000000000000420     0 SECTION LOCAL  DEFAULT    8 .rela.plt
+     9: 0000000000000468     0 SECTION LOCAL  DEFAULT    9 .init
+    10: 0000000000000490     0 SECTION LOCAL  DEFAULT   10 .plt
+    11: 00000000000004e0     0 SECTION LOCAL  DEFAULT   11 .text
+    12: 00000000000005e4     0 SECTION LOCAL  DEFAULT   12 .fini
+    13: 0000000000000600     0 SECTION LOCAL  DEFAULT   13 .rodata
+    14: 0000000000000620     0 SECTION LOCAL  DEFAULT   14 .eh_frame_hdr
+    15: 0000000000000658     0 SECTION LOCAL  DEFAULT   15 .eh_frame
+    16: 0000000000001da8     0 SECTION LOCAL  DEFAULT   16 .init_array
+    17: 0000000000001db0     0 SECTION LOCAL  DEFAULT   17 .fini_array
+    18: 0000000000001db8     0 SECTION LOCAL  DEFAULT   18 .dynamic
+    19: 0000000000001fa8     0 SECTION LOCAL  DEFAULT   19 .got
+    20: 0000000000002000     0 SECTION LOCAL  DEFAULT   20 .data
+    21: 0000000000002008     0 SECTION LOCAL  DEFAULT   21 .bss
+    22: 0000000000000000     0 SECTION LOCAL  DEFAULT   22 .comment
+    23: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crti.o
+    24: 00000000000004e0     0 NOTYPE  LOCAL  DEFAULT   11 $x
+    25: 00000000000004e0    20 FUNC    LOCAL  DEFAULT   11 call_weak_fn
+    26: 0000000000000468     0 NOTYPE  LOCAL  DEFAULT    9 $x
+    27: 00000000000005e4     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    28: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtn.o
+    29: 0000000000000478     0 NOTYPE  LOCAL  DEFAULT    9 $x
+    30: 00000000000005f0     0 NOTYPE  LOCAL  DEFAULT   12 $x
+    31: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    32: 0000000000000500     0 NOTYPE  LOCAL  DEFAULT   11 $x
+    33: 0000000000000500     0 FUNC    LOCAL  DEFAULT   11 deregister_tm_clones
+    34: 0000000000000530     0 FUNC    LOCAL  DEFAULT   11 register_tm_clones
+    35: 0000000000002000     0 NOTYPE  LOCAL  DEFAULT   20 $d
+    36: 0000000000000570     0 FUNC    LOCAL  DEFAULT   11 __do_global_dtors_aux
+    37: 0000000000002008     1 OBJECT  LOCAL  DEFAULT   21 completed.0
+    38: 0000000000001db0     0 NOTYPE  LOCAL  DEFAULT   17 $d
+    39: 0000000000001db0     0 OBJECT  LOCAL  DEFAULT   17 __do_global_dtors_aux_fini_array_entry
+    40: 00000000000005c0     0 FUNC    LOCAL  DEFAULT   11 frame_dummy
+    41: 0000000000001da8     0 NOTYPE  LOCAL  DEFAULT   16 $d
+    42: 0000000000001da8     0 OBJECT  LOCAL  DEFAULT   16 __frame_dummy_init_array_entry
+    43: 000000000000066c     0 NOTYPE  LOCAL  DEFAULT   15 $d
+    44: 0000000000002008     0 NOTYPE  LOCAL  DEFAULT   21 $d
+    45: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS message.c
+    46: 0000000000000600     0 NOTYPE  LOCAL  DEFAULT   13 $d
+    47: 00000000000005c4     0 NOTYPE  LOCAL  DEFAULT   11 $x
+    48: 00000000000006d0     0 NOTYPE  LOCAL  DEFAULT   15 $d
+    49: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    50: 00000000000006f0     0 NOTYPE  LOCAL  DEFAULT   15 $d
+    51: 00000000000006f0     0 OBJECT  LOCAL  DEFAULT   15 __FRAME_END__
+    52: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    53: 00000000000005e4     0 FUNC    LOCAL  DEFAULT   12 _fini
+    54: 0000000000002000     0 OBJECT  LOCAL  DEFAULT   20 __dso_handle
+    55: 0000000000001db8     0 OBJECT  LOCAL  DEFAULT  ABS _DYNAMIC
+    56: 0000000000000620     0 NOTYPE  LOCAL  DEFAULT   14 __GNU_EH_FRAME_HDR
+    57: 0000000000002008     0 OBJECT  LOCAL  DEFAULT   20 __TMC_END__
+    58: 0000000000001fd8     0 OBJECT  LOCAL  DEFAULT  ABS _GLOBAL_OFFSET_TABLE_
+    59: 0000000000000468     0 FUNC    LOCAL  DEFAULT    9 _init
+    60: 0000000000000490     0 NOTYPE  LOCAL  DEFAULT   10 $x
+    61: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+    62: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.17
+    63: 00000000000005c4    32 FUNC    GLOBAL DEFAULT   11 print_message
+    64: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+    65: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17
+    66: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+
+Histogram for bucket list length (total of 3 buckets):
+ Length  Number     % of total  Coverage
+      0  0          (  0.0%)
+      1  1          ( 33.3%)     16.7%
+      2  1          ( 33.3%)     50.0%
+      3  1          ( 33.3%)    100.0%
+
+Histogram for `.gnu.hash' bucket list length (total of 2 buckets):
+ Length  Number     % of total  Coverage
+      0  1          ( 50.0%)
+      1  1          ( 50.0%)    100.0%
+
+Version symbols section '.gnu.version' contains 9 entries:
+ Addr: 0x0000000000000346  Offset: 0x00000346  Link: 3 (.dynsym)
+  000:   0 (*local*)       0 (*local*)       0 (*local*)       1 (*global*)   
+  004:   2 (GLIBC_2.17)    1 (*global*)      2 (GLIBC_2.17)    1 (*global*)   
+  008:   1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 1 entry:
+ Addr: 0x0000000000000358  Offset: 0x00000358  Link: 4 (.dynstr)
+  000000: Version: 1  File: libc.so.6  Cnt: 1
+  0x0010:   Name: GLIBC_2.17  Flags: none  Version: 2
