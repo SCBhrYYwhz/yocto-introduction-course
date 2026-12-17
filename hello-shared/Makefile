@@ -86,6 +86,16 @@ $(TOOLCHAIN_TAR):
 
 ################################################################################
 
+.PHONY: check
+check: hello.file.out hello.readelf.out libmessage.so.file.out libmessage.so.readelf.out
+	grep -Fo 'ELF 64-bit LSB pie executable, ARM aarch64' hello.file.out
+	grep -Fo 'interpreter /lib/ld-linux-aarch64.so.1' hello.file.out
+	grep -Fo 'Library rpath: [$${ORIGIN}]' hello.readelf.out
+	grep -Fo 'ELF 64-bit LSB shared object, ARM aarch64' libmessage.so.file.out
+	grep -Fo 'Library soname: [libmessage.so]' libmessage.so.readelf.out
+
+################################################################################
+
 .PHONY: clean
 clean:
 	find \
