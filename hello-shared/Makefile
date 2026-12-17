@@ -20,6 +20,10 @@ $(info CROSS_COMPILE: $(CROSS_COMPILE))
 
 ################################################################################
 
+MAKEFLAGS += --no-print-directory
+
+################################################################################
+
 export PATH := $(PATH):$(TOOLCHAIN_DIR)/bin
 
 ################################################################################
@@ -29,17 +33,18 @@ all: hello
 
 ################################################################################
 
-build.log: tempfile=$(shell mktemp -t build.log.XXXXXX)
 build.log: $(MAKEFILE_LIST)
-	{ true \
-	&& export CROSS_COMPILE=$(CROSS_COMPILE) \
-	&& printf 'CROSS_COMPILE=%s\n' "$${CROSS_COMPILE}" \
-	&& "$${CROSS_COMPILE}gcc" --version \
-	&& $(MAKE) clean \
-	&& $(MAKE) \
-	; printf 'Build exit status: %d\n' "$$?" \
-	; } 2>&1 | tee $(tempfile)
-	mv $(tempfile) $@
+	true \
+	; tempfile="$$(mktemp -t build.log.XXXXXX)" \
+	; ( true \
+		&& export CROSS_COMPILE=$(CROSS_COMPILE) \
+		&& printf 'CROSS_COMPILE=%s\n' "$${CROSS_COMPILE}" \
+		&& "$${CROSS_COMPILE}gcc" --version \
+		&& $(MAKE) clean \
+		&& $(MAKE) \
+		; printf 'Build exit status: %d\n' "$$?" \
+	; ) 2>&1 | tee "$${tempfile}" \
+	; mv "$${tempfile}" $@
 
 ################################################################################
 
