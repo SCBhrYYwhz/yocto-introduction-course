@@ -20,13 +20,20 @@ $(info CROSS_COMPILE: $(CROSS_COMPILE))
 
 ################################################################################
 
+export PATH := $(PATH):$(TOOLCHAIN_DIR)/bin
+
+################################################################################
+
 .PHONY: all
 all: hello
+
+################################################################################
 
 build.log: tempfile=$(shell mktemp -t build.log.XXXXXX)
 build.log: $(MAKEFILE_LIST)
 	{ true \
-	&& printf 'CROSS_COMPILE=%s\n' "$CROSS_COMPILE" \
+	&& export CROSS_COMPILE=$(CROSS_COMPILE) \
+	&& printf 'CROSS_COMPILE=%s\n' "$${CROSS_COMPILE}" \
 	&& "$${CROSS_COMPILE}gcc" --version \
 	&& $(MAKE) clean \
 	&& $(MAKE) \
@@ -36,9 +43,11 @@ build.log: $(MAKEFILE_LIST)
 
 ################################################################################
 
-hello: LDLIBS=-lmessage
-hello: LDFLAGS=-L. -Wl,-rpath='$${ORIGIN}'
-hello: main.c libmessage.so
+hello: CC = $(CROSS_COMPILE)cc
+hello: LD = $(CROSS_COMPILE)ld
+hello: LDLIBS = -lmessage
+hello: LDFLAGS = -L. -Wl,-rpath='$${ORIGIN}'
+hello: main.c libmessage.so $(TOOLCHAIN_DIR).flag
 	$(LINK.c) $< $(LOADLIBES) $(LDLIBS) $(OUTPUT_OPTION)
 
 ################################################################################
@@ -50,12 +59,9 @@ libmessage.so: message.o
 
 ################################################################################
 
-%.mk: %.flag
-	{ true \
-	; echo 'export PATH = $(PATH):$(abspath $*/bin)' \
-	; echo 'CC = $(CROSS_COMPILE)cc' \
-	; echo 'LD = $(CROSS_COMPILE)ld' \
-	; } >$@
+message.o: $(TOOLCHAIN_DIR).flag
+
+################################################################################
 
 %.flag: %.tar.xz
 	tar -xf $<
@@ -71,37 +77,15 @@ $(TOOLCHAIN_TAR):
 
 .PHONY: clean
 clean:
-	rm -rf $(TOOLCHAIN_DIR)
 	find \
 		. \
 		-mindepth 1 \
 		-maxdepth 1 \
 		! -type d \
 		\( -false \
-		-o -name '*.flag' \
-		-o -name '*.log' \
-		-o -name '*.mk' \
 		-o -name '*.o' \
-		-o -name '*.sha256' \
 		-o -name '*.so' \
-		-o -name '*.tar.xz' \
 		-o -name '*~' \
 		-o -name 'hello' \
 		\) \
 		-exec rm -vf {} +
-
-################################################################################
-
-# If 'clean' is in '$(MAKECMDGOALS)', then it must be the _only_ make command
-# goal. If 'clean' is NOT in '$(MAKECMDGOALS)', then include the
-# '$(TOOLCHAIN_DIR).mk' fragment.
-#
-# Do this because 'clean' deletes the fragment and the 'include' implicitly
-# generates it.
-ifneq (,$(filter clean,$(MAKECMDGOALS)))
-ifneq (clean,$(MAKECMDGOALS))
-$(error clean must be the only command goal)
-endif
-else
-include $(TOOLCHAIN_DIR).mk
-endif
