@@ -1,4 +1,4 @@
-# yocto-introduction-course/Makefile
+# yocto-introduction-course/hello-shared/Makefile
 
 ################################################################################
 
