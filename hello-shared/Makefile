@@ -46,6 +46,9 @@ build.log: $(MAKEFILE_LIST)
 	; ) 2>&1 | tee "$${tempfile}" \
 	; mv "$${tempfile}" $@
 
+%.readelf.out: %
+	$(CROSS_COMPILE)readelf --wide --all $< | tee $@
+
 ################################################################################
 
 hello: CC = $(CROSS_COMPILE)cc
