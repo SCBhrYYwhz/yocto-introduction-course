@@ -49,6 +49,9 @@ build.log: $(MAKEFILE_LIST)
 %.readelf.out: % $(TOOLCHAIN_DIR).flag
 	$(CROSS_COMPILE)readelf --wide --all $< | tee $@
 
+%.file.out: %
+	file $< | tee $@
+
 ################################################################################
 
 hello: CC = $(CROSS_COMPILE)cc
