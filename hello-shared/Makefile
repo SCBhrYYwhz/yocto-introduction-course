@@ -64,7 +64,7 @@ hello: main.c libmessage.so $(TOOLCHAIN_DIR).flag
 ################################################################################
 
 libmessage.so: LDLIBS=
-libmessage.so: LDFLAGS=-shared
+libmessage.so: LDFLAGS=-shared -Wl,-soname=libmessage.so
 libmessage.so: message.o
 	$(LINK.c) $< $(LOADLIBES) $(LDLIBS) $(OUTPUT_OPTION)
 
