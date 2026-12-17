@@ -46,7 +46,7 @@ build.log: $(MAKEFILE_LIST)
 	; ) 2>&1 | tee "$${tempfile}" \
 	; mv "$${tempfile}" $@
 
-%.readelf.out: %
+%.readelf.out: % $(TOOLCHAIN_DIR).flag
 	$(CROSS_COMPILE)readelf --wide --all $< | tee $@
 
 ################################################################################
