@@ -1,0 +1,29 @@
+CROSS_COMPILE=aarch64-linux-
+aarch64-linux-gcc.br_real (toolchains.bootlin.com 2026.08-1) 15.3.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+TOOLCHAIN_URL: https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz
+CROSS_COMPILE: aarch64-linux-
+find \
+	. \
+	-mindepth 1 \
+	-maxdepth 1 \
+	! -type d \
+	\( -false \
+	-o -name '*.o' \
+	-o -name '*.so' \
+	-o -name '*~' \
+	-o -name 'hello' \
+	\) \
+	-exec rm -vf {} +
+removed './libmessage.so'
+removed './hello'
+removed './message.o'
+TOOLCHAIN_URL: https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2026.08-1.tar.xz
+CROSS_COMPILE: aarch64-linux-
+aarch64-linux-cc    -c -o message.o message.c
+aarch64-linux-cc   -shared  message.o   -o libmessage.so
+aarch64-linux-cc   -L. -Wl,-rpath='${ORIGIN}'  main.c  -lmessage -o hello
+Build exit status: 0
