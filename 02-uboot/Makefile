@@ -55,8 +55,19 @@ $(CONFIG): u-boot.flag
 
 ################################################################################
 
+firmware.flag:
+	git clone \
+		--verbose --single-branch --depth=1 --branch=master \
+		https://github.com/raspberrypi/firmware.git
+	test -d $(basename $@)
+	touch $@
+
+################################################################################
+
 u-boot.flag:
-	git clone --verbose --branch=$(UBOOT_REF) https://github.com/u-boot/u-boot.git
+	git clone \
+		--verbose --single-branch --depth=1 --branch=$(UBOOT_REF) \
+		https://github.com/u-boot/u-boot.git
 	test -d $(basename $@)
 	touch $@
 
