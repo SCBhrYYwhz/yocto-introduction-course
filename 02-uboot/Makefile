@@ -2,18 +2,36 @@
 
 ################################################################################
 
-ifeq (,$(UBOOT_TAR_URL))
-UBOOT_TAR_URL := https://git.u-boot-project.org/u-boot/u-boot/-/releases/v2026.10/downloads/u-boot-2026.10.tar.bz2
+ifeq (,$(UBOOT_REF))
+UBOOT_REF := v2026.10
 endif
-export UBOOT_TAR_URL
-$(info UBOOT_TAR_URL: $(UBOOT_TAR_URL))
-
-UBOOT_TAR := $(notdir $(UBOOT_TAR_URL))
+export UBOOT_REF
+$(info UBOOT_REF: $(UBOOT_REF))
 
 ################################################################################
 
 .PHONY: all
-all: $(UBOOT_TAR)
+all: rpi_4_defconfig
 
-$(UBOOT_TAR):
-	curl -fsSLo $@ $(UBOOT_TAR_URL)
+################################################################################
+
+# 64-bit raspberrypi, as documented in doc/board/broadcom/raspberrypi.rst
+rpi_4_defconfig: u-boot.flag
+	$(MAKE) -C u-boot O=../build $@
+
+################################################################################
+
+u-boot.flag:
+	git clone --verbose --branch=$(UBOOT_REF) https://github.com/u-boot/u-boot.git
+	test -d $(basename $@)
+	touch $@
+
+################################################################################
+
+.PHONY: clean
+clean:
+	rm -rf \
+		build \
+		u-boot \
+		u-boot.flag \
+		;
