@@ -16,7 +16,7 @@ all: rpi_4_defconfig
 ################################################################################
 
 # 64-bit raspberrypi, as documented in doc/board/broadcom/raspberrypi.rst
-rpi_4_defconfig: u-boot.flag
+rpi_arm64_defconfig: u-boot.flag
 	$(MAKE) -C u-boot O=../build $@
 
 ################################################################################
