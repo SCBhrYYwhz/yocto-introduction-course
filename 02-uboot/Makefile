@@ -22,7 +22,9 @@ all: build
 .PHONY: build
 build: build.flag
 
-# doc/build/gcc.rst
+# Use a cross-toolchain supplied by the build machine. This 'CROSS_COMPILE'
+# command prefix assumes the "Debian based" option mentioned in
+# 'doc/build/gcc.rst'.
 build.flag: export CROSS_COMPILE ?= aarch64-linux-gnu-
 build.flag: config.flag
 	$(MAKE) -C build
