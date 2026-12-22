@@ -52,8 +52,11 @@ config.flag: $(CONFIG)
 	touch $@
 
 # Let the u-boot output directory be './u-boot/../build'; i.e., './build'.
+#
+# Use 'symlinks' to relativize the 'build/source -> ../u-boot' symlink.
 $(CONFIG): u-boot.flag
 	$(MAKE) -C u-boot O=../build $@
+	symlinks -cdrsv build
 	ln -vsrf build/.config $@
 
 ################################################################################
