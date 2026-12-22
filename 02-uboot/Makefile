@@ -49,6 +49,7 @@ config: config.flag
 config.flag: $(CONFIG)
 	touch $@
 
+# Let the u-boot output directory be './u-boot/../build'; i.e., './build'.
 $(CONFIG): u-boot.flag
 	$(MAKE) -C u-boot O=../build $@
 	ln -vsrf build/.config $@
