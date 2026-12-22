@@ -15,7 +15,41 @@ $(info CONFIG: $(CONFIG))
 ################################################################################
 
 .PHONY: all
-all: build
+all: image
+
+################################################################################
+
+.PHONY: image
+image: boot.img
+
+# Create a 32 MiB raw disk image, labeled "MSDOS", with a single FAT-32
+# partition containing everything a RPi4 needs to boot.
+boot.img: boot.flag
+	dd bs=$$((1 << 25)) count=1 if=/dev/zero of=$@.tmp
+	mformat -i $@.tmp -v msdos
+	mcopy -v -i $@.tmp -s boot/* ::/
+	mdir -i $@.tmp -/ -a -b
+	mv -v $@.tmp $@
+
+# Populate the 'boot' directory with various firmware files, the u-boot binary,
+# and the config file.
+boot.flag: firmware.flag build.flag config.txt
+	install -v -D -m0644 -t $(basename $@) firmware/boot/start4.elf
+	install -v -D -m0644 -t $(basename $@) firmware/boot/fixup4.dat
+	install -v -D -m0644 -t $(basename $@) firmware/boot/bcm2711-rpi-4-b.dtb
+	install -v -D -m0644 -t $(basename $@)/overlays firmware/boot/overlays/disable-bt.dtbo
+	install -v -D -m0644 -t $(basename $@) build/u-boot.bin
+	install -v -D -m0644 -t $(basename $@) config.txt
+	touch $@
+
+config.txt:
+	{ true \
+	&& echo unable_uart=1 \
+	&& echo kernel=u-boot.bin \
+	&& arm_64bit=1 \
+	&& dtoverlay=disable-bt \
+	; } >$@
+
 
 ################################################################################
 
@@ -62,6 +96,7 @@ $(CONFIG): u-boot.flag
 ################################################################################
 
 firmware.flag:
+	rm -rf $(basename $@)
 	git clone \
 		--verbose --single-branch --depth=1 --branch=master \
 		https://github.com/raspberrypi/firmware.git
@@ -71,6 +106,7 @@ firmware.flag:
 ################################################################################
 
 u-boot.flag:
+	rm -rf $(basename $@)
 	git clone \
 		--verbose --single-branch --depth=1 --branch=$(UBOOT_REF) \
 		https://github.com/u-boot/u-boot.git
@@ -83,7 +119,17 @@ u-boot.flag:
 clean:
 	rm -rf \
 		$(CONFIG) \
+		boot.flag \
+		boot.img \
 		build \
 		build.flag \
 		config.flag \
+		config.txt \
 		;
+
+# If 'clean' is in '$(MAKECMDGOALS)', then let 'clean' be a '.NOTPARALLEL'
+# order-only prerequisite of 'all'.
+ifneq (,$(filter clean,$(MAKECMDGOALS)))
+.NOTPARALLEL: clean
+all: | clean
+endif
